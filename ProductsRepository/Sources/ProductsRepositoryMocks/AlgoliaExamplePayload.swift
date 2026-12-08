@@ -1,3 +1,6 @@
+#if DEBUG
+enum AlgoliaExamplePayload {
+    static let json = #"""
 {
   "hits": [
     {
@@ -9571,3 +9574,7 @@
     }
   ]
 }
+
+"""#
+}
+#endif

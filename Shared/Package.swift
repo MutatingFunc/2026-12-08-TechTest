@@ -3,6 +3,10 @@
 
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("ApproachableConcurrency"),
+]
+
 let package = Package(
     name: "Shared",
     platforms: [.iOS(.v26)],
@@ -12,22 +16,26 @@ let package = Package(
             name: "Shared",
             targets: ["Shared"]
         ),
+        .library(
+            name: "SharedMocks",
+            targets: ["SharedMocks"]
+        ),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "Shared",
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
-            ],
+            swiftSettings: swiftSettings,
+        ),
+        .target(
+            name: "SharedMocks",
+            swiftSettings: swiftSettings,
         ),
         .testTarget(
-            name: "SharedTests",
-            dependencies: ["Shared"],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
-            ],
+            name: "SharedMocksTests",
+            dependencies: ["SharedMocks"],
+            swiftSettings: swiftSettings,
         ),
     ]
 )

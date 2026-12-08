@@ -1,0 +1,39 @@
+{
+  "configurations" : [
+    {
+      "id" : "3DFC706F-3E0B-4747-85D4-5D248E2F350F",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testInteropMode" : "complete",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:ProductsService",
+        "identifier" : "ProductsServiceTests",
+        "name" : "ProductsServiceTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:ProductsUI",
+        "identifier" : "ProductsUITests",
+        "name" : "ProductsUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:ProductsRepository",
+        "identifier" : "ProductsRepositoryTests",
+        "name" : "ProductsRepositoryTests"
+      }
+    }
+  ],
+  "version" : 1
+}

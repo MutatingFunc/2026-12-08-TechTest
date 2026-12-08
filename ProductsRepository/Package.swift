@@ -3,14 +3,26 @@
 
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("ApproachableConcurrency"),
+]
+
 let package = Package(
     name: "ProductsRepository",
     platforms: [.iOS(.v26)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
+            name: "ProductsRepositoryInterface",
+            targets: ["ProductsRepositoryInterface"]
+        ),
+        .library(
             name: "ProductsRepository",
             targets: ["ProductsRepository"]
+        ),
+        .library(
+            name: "ProductsRepositoryMocks",
+            targets: ["ProductsRepositoryMocks"]
         ),
     ],
     dependencies: [
@@ -20,23 +32,38 @@ let package = Package(
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "ProductsRepository",
+            name: "ProductsRepositoryInterface",
             dependencies: [
                 .product(name: "Shared", package: "Shared"),
             ],
-            resources: [
-                .process("algolia-example-payload.json"),
+            swiftSettings: swiftSettings,
+        ),
+        .target(
+            name: "ProductsRepository",
+            dependencies: [
+                "ProductsRepositoryInterface",
+                .product(name: "Shared", package: "Shared"),
             ],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+            swiftSettings: swiftSettings,
+        ),
+        .target(
+            name: "ProductsRepositoryMocks",
+            dependencies: [
+                "ProductsRepository",
+                .product(name: "SharedMocks", package: "Shared"),
             ],
+            swiftSettings: swiftSettings,
         ),
         .testTarget(
             name: "ProductsRepositoryTests",
-            dependencies: ["ProductsRepository"],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+            dependencies: [
+                "ProductsRepository",
+                "ProductsRepositoryInterface",
+                "ProductsRepositoryMocks",
+                .product(name: "Shared", package: "Shared"),
+                .product(name: "SharedMocks", package: "Shared"),
             ],
+            swiftSettings: swiftSettings,
         ),
     ]
 )

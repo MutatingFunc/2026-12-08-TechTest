@@ -1,1 +1,1 @@
-import ProductsService
+import ProductsServiceInterface

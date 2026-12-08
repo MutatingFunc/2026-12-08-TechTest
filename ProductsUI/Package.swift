@@ -22,7 +22,7 @@ let package = Package(
         .target(
             name: "ProductsUI",
             dependencies: [
-                .product(name: "ProductsService", package: "ProductsService"),
+                .product(name: "ProductsServiceInterface", package: "ProductsService"),
             ],
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency"),

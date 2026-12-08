@@ -11,17 +11,22 @@
     ],
   },
   "files": [
+    { "path": "LocalTestPlan.xctestplan" },
+    { "path": "TestPlan.xctestplan" },
     { "path": "Shared" },
     { "path": "ProductsRepository" },
     { "path": "ProductsService" },
     { "path": "ProductsUI" },
-    { "kind": "folder", "path": "GymShark Tech Test", "target-membership": [ "GymShark Tech Test" ] },
+    { "kind": "folder", "path": "GymShark Tech Test", "target-membership": [ "GymShark Tech Test", "GymShark Local" ] },
+    { "kind": "folder", "path": "GymShark Live", "target-membership": [ "GymShark Tech Test" ] },
+    { "kind": "folder", "path": "GymShark Local", "target-membership": [ "GymShark Local" ] },
     { "kind": "group", "name": "Frameworks" },
     {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/GymShark Tech Test.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/GymShark Local.app", "id": "000000000000000000000121", "type": "wrapper.application", "index": false },
       ],
     },
   ],
@@ -45,6 +50,9 @@
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "ProductsService",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ProductsServiceInterface",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "ProductsUI",
@@ -77,6 +85,74 @@
         "SDKROOT": "auto",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "6.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+      },
+    },
+    {
+      "name": "GymShark Local",
+      "id": "000000000000000200000000",
+      "product": "Products/GymShark Local.app",
+      "product-type": "application",
+      "dependencies": [
+        { "kind": "package", "product-name": "ProductsUI" },
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "product-name": "ProductsRepository",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ProductsRepositoryMocks",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ProductsService",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ProductsServiceInterface",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ProductsUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "Shared",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SharedMocks",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "DEVELOPMENT_TEAM": "VKFDYMU9HJ",
+        "ENABLE_PREVIEWS": "YES",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
+        "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
+        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",
+        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]": "YES",
+        "INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]": "YES",
+        "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]": "UIStatusBarStyleDefault",
+        "INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]": "UIStatusBarStyleDefault",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown",
+        "LD_RUNPATH_SEARCH_PATHS": "@executable_path/Frameworks",
+        "MARKETING_VERSION": "1.0",
+        "PRODUCT_BUNDLE_IDENTIFIER": "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).GymShark-Tech-Test.local",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "REGISTER_APP_GROUPS": "YES",
+        "SDKROOT": "auto",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",
+        "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "LOCAL $(inherited)",
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
