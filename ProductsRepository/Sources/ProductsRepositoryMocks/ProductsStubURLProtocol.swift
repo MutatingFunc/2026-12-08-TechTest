@@ -1,6 +1,6 @@
 #if DEBUG
 import Foundation
-import ProductsRepository
+import ProductsRepositoryInterface
 import SharedMocks
 
 public final class ProductsStubURLProtocol: StubURLProtocol {

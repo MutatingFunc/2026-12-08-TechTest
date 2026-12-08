@@ -17,6 +17,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../ProductsService"),
+        .package(path: "../ProductsUI"),
         .package(path: "../ProductsUIComponents"),
         .package(path: "../RecentPurchasesService"),
         .package(path: "../RecentPurchasesUI"),
@@ -29,6 +30,7 @@ let package = Package(
             name: "HomeUI",
             dependencies: [
                 .product(name: "ProductsServiceInterface", package: "ProductsService"),
+                .product(name: "ProductsUI", package: "ProductsUI"),
                 .product(name: "ProductsUIComponents", package: "ProductsUIComponents"),
                 .product(name: "RecentPurchasesServiceInterface", package: "RecentPurchasesService"),
                 .product(name: "RecentPurchasesServiceMocks", package: "RecentPurchasesService"),

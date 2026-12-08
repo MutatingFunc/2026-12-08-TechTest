@@ -1,28 +1,17 @@
 #if DEBUG
 import ProductsServiceInterface
 import ProductsServiceMocks
+import ProductsUIComponents
 import SwiftUI
 
 #Preview("Products") {
-    ProductsView(viewModel: PreviewFixtures.rootViewModel().products)
+    ProductsView(viewModel: ProductsViewModel(service: MockProductsService(result: .success(PreviewFixtures.products))))
 }
 
-#Preview("Home") {
-    HomeView(viewModel: PreviewFixtures.rootViewModel().home)
-}
-
-#Preview("Detail") {
+#Preview("Detail with Alt Text") {
     NavigationStack {
         ProductDetailView(product: PreviewFixtures.product)
     }
-}
-
-#Preview("Root") {
-    RootView(
-        productsService: MockProductsService.fixture,
-        recentPurchasesService: MockRecentPurchasesService.fixture,
-        suggestionsService: MockSuggestionsService.fixture
-    )
 }
 
 #Preview("Offline") {

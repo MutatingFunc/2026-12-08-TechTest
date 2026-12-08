@@ -40,6 +40,62 @@
         "identifier" : "ProductsRepositoryTests",
         "name" : "ProductsRepositoryTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:RecentPurchasesUI",
+        "identifier" : "RecentPurchasesUITests",
+        "name" : "RecentPurchasesUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SuggestionsUI",
+        "identifier" : "SuggestionsUITests",
+        "name" : "SuggestionsUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SuggestionsService",
+        "identifier" : "SuggestionsServiceTests",
+        "name" : "SuggestionsServiceTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:ProductsUIComponents",
+        "identifier" : "ProductsUIComponentsTests",
+        "name" : "ProductsUIComponentsTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:RecentPurchasesService",
+        "identifier" : "RecentPurchasesServiceTests",
+        "name" : "RecentPurchasesServiceTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SettingsUI",
+        "identifier" : "SettingsUITests",
+        "name" : "SettingsUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:HomeUI",
+        "identifier" : "HomeUITests",
+        "name" : "HomeUITests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:RootNavigation",
+        "identifier" : "RootNavigationTests",
+        "name" : "RootNavigationTests"
+      }
     }
   ],
   "version" : 1

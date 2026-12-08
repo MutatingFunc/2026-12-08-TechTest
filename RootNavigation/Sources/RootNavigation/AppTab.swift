@@ -5,7 +5,7 @@ public enum AppTab: String, CaseIterable, Hashable, Sendable {
     case products
     case settings
     
-    var title: LocalizedStringKey {
+    public var title: LocalizedStringKey {
         switch self {
         case .home: "Home"
         case .products: "Products"
@@ -13,7 +13,7 @@ public enum AppTab: String, CaseIterable, Hashable, Sendable {
         }
     }
     
-    var systemImage: String {
+    public var systemImage: String {
         switch self {
         case .home: "house"
         case .products: "square.grid.2x2"
@@ -21,7 +21,7 @@ public enum AppTab: String, CaseIterable, Hashable, Sendable {
         }
     }
     
-    var keyboardShortcut: KeyEquivalent {
+    public var keyboardShortcut: KeyEquivalent {
         switch self {
         case .home: "1"
         case .products: "2"

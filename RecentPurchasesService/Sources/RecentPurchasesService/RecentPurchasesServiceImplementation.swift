@@ -15,9 +15,9 @@ public struct RecentPurchasesServiceImplementation: RecentPurchasesService {
     public func fetchRecentPurchases() async throws(ProductsServiceError) -> [Product] {
         let purchases = try await productsService.fetchProducts()
             .filter { $0.baseColourNames.contains(Self.purchasedBaseColour) }
-            .sorted(by: Self.isOlder)
+            .sorted { Self.isOlder($1, than: $0) }
             .prefix(Self.purchaseCount)
-        return purchases.reversed()
+        return Array(purchases)
     }
     
     private static func isOlder(_ lhs: Product, than rhs: Product) -> Bool {

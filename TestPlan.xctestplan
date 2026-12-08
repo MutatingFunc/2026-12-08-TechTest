@@ -33,6 +33,62 @@
         "identifier" : "ProductsRepositoryTests",
         "name" : "Missing Target"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:RecentPurchasesUI",
+        "identifier" : "RecentPurchasesUITests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SuggestionsUI",
+        "identifier" : "SuggestionsUITests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SuggestionsService",
+        "identifier" : "SuggestionsServiceTests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:ProductsUIComponents",
+        "identifier" : "ProductsUIComponentsTests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:RecentPurchasesService",
+        "identifier" : "RecentPurchasesServiceTests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:SettingsUI",
+        "identifier" : "SettingsUITests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:HomeUI",
+        "identifier" : "HomeUITests",
+        "name" : "Missing Target"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:RootNavigation",
+        "identifier" : "RootNavigationTests",
+        "name" : "Missing Target"
+      }
     }
   ],
   "version" : 1

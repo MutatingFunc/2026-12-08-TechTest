@@ -1,16 +1,15 @@
 import ProductsServiceInterface
+import ProductsUI
 import RecentPurchasesUI
 import SharedUI
 import SuggestionsUI
 import SwiftUI
 
-public struct HomeView<Destination: View>: View {
+public struct HomeView: View {
     var viewModel: HomeViewModel
-    var destination: (Product) -> Destination
     
-    public init(viewModel: HomeViewModel, @ViewBuilder destination: @escaping (Product) -> Destination) {
+    public init(viewModel: HomeViewModel) {
         self.viewModel = viewModel
-        self.destination = destination
     }
     
     public var body: some View {
@@ -32,7 +31,9 @@ public struct HomeView<Destination: View>: View {
             }
             .navigationTitle("Home")
             .navigationBarTitleDisplayMode(.inline)
-            .navigationDestination(for: Product.self, destination: destination)
+            .navigationDestination(for: Product.self) { product in
+                ProductDetailView(product: product)
+            }
         }
         .task {
             await viewModel.loadIfNeeded()
@@ -54,8 +55,6 @@ import SuggestionsServiceMocks
             suggestionsService: MockSuggestionsService(result: .success(Array(PreviewFixtures.products.dropFirst(2)))),
             profile: profile
         )
-    ) { product in
-        Text(product.title)
-    }
+    )
 }
 #endif

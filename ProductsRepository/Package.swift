@@ -49,7 +49,7 @@ let package = Package(
         .target(
             name: "ProductsRepositoryMocks",
             dependencies: [
-                "ProductsRepository",
+                "ProductsRepositoryInterface",
                 .product(name: "SharedMocks", package: "Shared"),
             ],
             swiftSettings: swiftSettings,

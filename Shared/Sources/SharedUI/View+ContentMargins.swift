@@ -11,7 +11,7 @@ extension View {
         edges: Edge.Set = .all,
         alignment: Alignment? = nil
     ) -> some View {
-        if #available(iOS 27.1, *) {
+        if #available(iOS 27.1, macOS 27.1, tvOS 27.1, watchOS 27.1, visionOS 27.1, *) {
             switch guide {
             case .container:
                 contentMargins(for: .container, edges: edges, alignment: alignment)

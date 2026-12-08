@@ -6,6 +6,7 @@ import ProductsUIComponents
 import RecentPurchasesServiceInterface
 import RootNavigation
 import SettingsUI
+import SharedUI
 import SuggestionsServiceInterface
 import SwiftUI
 
@@ -34,9 +35,7 @@ struct RootView: View {
         @Bindable var viewModel = viewModel
         TabView(selection: $viewModel.selectedTab) {
             Tab(AppTab.home.title, systemImage: AppTab.home.systemImage, value: AppTab.home) {
-                HomeView(viewModel: viewModel.home) { product in
-                    ProductDetailView(product: product)
-                }
+                HomeView(viewModel: viewModel.home)
             }
             Tab(AppTab.products.title, systemImage: AppTab.products.systemImage, value: AppTab.products) {
                 ProductsView(viewModel: viewModel.products)
