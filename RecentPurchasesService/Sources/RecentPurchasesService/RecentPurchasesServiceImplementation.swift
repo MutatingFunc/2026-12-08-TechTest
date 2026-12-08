@@ -15,21 +15,21 @@ public struct RecentPurchasesServiceImplementation: RecentPurchasesService {
     public func fetchRecentPurchases() async throws(ProductsServiceError) -> [Product] {
         let purchases = try await productsService.fetchProducts()
             .filter { $0.baseColourNames.contains(Self.purchasedBaseColour) }
-            .sorted { Self.isOlder($1, than: $0) }
+            .sorted(by: Self.isNewer)
             .prefix(Self.purchaseCount)
         return Array(purchases)
     }
     
-    private static func isOlder(_ lhs: Product, than rhs: Product) -> Bool {
+    private static func isNewer(_ lhs: Product, than rhs: Product) -> Bool {
         switch (lhs.featuredImageCreatedAt, rhs.featuredImageCreatedAt) {
         case let (lhsDate?, rhsDate?) where lhsDate != rhsDate:
-            lhsDate < rhsDate
+            lhsDate > rhsDate
         case (.some, .none):
             true
         case (.none, .some):
             false
         case _:
-            lhs.id < rhs.id
+            lhs.id > rhs.id
         }
     }
 }

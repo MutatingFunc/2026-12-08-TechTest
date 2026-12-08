@@ -18,6 +18,7 @@ let package = Package(
     dependencies: [
         .package(path: "../ProductsService"),
         .package(path: "../Shared"),
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.19.7"),
     ],
     targets: [
         .target(
@@ -36,6 +37,7 @@ let package = Package(
                 .product(name: "ProductsServiceInterface", package: "ProductsService"),
                 .product(name: "Shared", package: "Shared"),
                 .product(name: "SharedMocks", package: "Shared"),
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ],
             swiftSettings: swiftSettings,
         ),

@@ -19,6 +19,7 @@ let package = Package(
         .package(path: "../ProductsService"),
         .package(path: "../ProductsUIComponents"),
         .package(path: "../RecentPurchasesService"),
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.19.7"),
     ],
     targets: [
         .target(
@@ -38,6 +39,7 @@ let package = Package(
                 .product(name: "ProductsServiceInterface", package: "ProductsService"),
                 .product(name: "ProductsUIComponents", package: "ProductsUIComponents"),
                 .product(name: "RecentPurchasesServiceMocks", package: "RecentPurchasesService"),
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
             ],
             swiftSettings: swiftSettings,
         ),

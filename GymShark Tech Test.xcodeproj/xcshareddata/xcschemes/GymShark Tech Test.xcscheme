@@ -64,6 +64,26 @@
                ReferencedContainer = "container:ProductsService">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7DEB238430C87EF000110CAE"
+               BuildableName = "GymShark Tech TestTests.xctest"
+               ReferencedContainer = "container:GymShark Tech Test.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7DEB239030C87EFD00110CAE"
+               BuildableName = "GymShark Tech TestUITests.xctest"
+               ReferencedContainer = "container:GymShark Tech Test.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
