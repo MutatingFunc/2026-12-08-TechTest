@@ -9,9 +9,14 @@ import SharedMocks
 
 extension MockProductsService {
     public static var fixture: MockProductsService {
-        let repository = ProductsRepositoryImplementation(session: .mock(stubbing: [ProductsStubURLProtocol.self]))
+        let repository = ProductsRepositoryImplementation(
+            session: .mock(stubbing: [ProductsStubURLProtocol.self]),
+            store: .inMemory()
+        )
         let service = ProductsServiceImplementation(repository: repository)
-        return MockProductsService { () throws(ProductsServiceError) in try await service.fetchProducts() }
+        return MockProductsService { forceRefresh throws(ProductsServiceError) in
+            try await service.loadProducts(forceRefresh: forceRefresh)
+        }
     }
 }
 #endif

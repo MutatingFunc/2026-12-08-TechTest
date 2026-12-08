@@ -15,7 +15,10 @@ struct LiveDependencies: AppDependencies {
         
     init() {
         productsService = ProductsServiceImplementation(
-            repository: ProductsRepositoryImplementation(session: .shared)
+            repository: ProductsRepositoryImplementation(
+                session: .shared,
+                store: (try? .persistent()) ?? .inMemory()
+            )
         )
         recentPurchasesService = RecentPurchasesServiceImplementation(productsService: productsService)
         suggestionsService = SuggestionsServiceImplementation(productsService: productsService)

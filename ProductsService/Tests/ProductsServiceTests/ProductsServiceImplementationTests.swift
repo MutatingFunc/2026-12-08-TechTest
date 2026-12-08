@@ -4,13 +4,25 @@ import ProductsRepositoryInterface
 import ProductsServiceInterface
 import Shared
 import SwiftUI
+import Synchronization
 import Testing
 
 private struct StubProductsRepository: ProductsRepository {
-    var result: Result<[ProductResponse], ProductsRepositoryError>
+    var result: Result<ProductsSnapshot, ProductsRepositoryError>
+    var onFetch: @Sendable (Bool) -> () = { _ in }
     
-    func fetchProducts() async throws(ProductsRepositoryError) -> [ProductResponse] {
-        try result.get()
+    func fetchProducts(forceRefresh: Bool) async throws(ProductsRepositoryError) -> ProductsSnapshot {
+        onFetch(forceRefresh)
+        return try result.get()
+    }
+    
+    init(result: Result<ProductsSnapshot, ProductsRepositoryError>, onFetch: @escaping @Sendable (Bool) -> () = { _ in }) {
+        self.result = result
+        self.onFetch = onFetch
+    }
+    
+    init(products: [ProductResponse]) {
+        self.init(result: .success(ProductsSnapshot(products: products, fetchedAt: .distantPast)))
     }
 }
 
@@ -33,7 +45,7 @@ struct ProductsServiceImplementationTests {
             images: [featuredImage, ImageReference(url: try #require(URL(string: "https://cdn.test/back.jpg")))],
             sizes: [ProductSize(name: "xs", isInStock: true)]
         )
-        let service = ProductsServiceImplementation(repository: StubProductsRepository(result: .success([response])))
+        let service = ProductsServiceImplementation(repository: StubProductsRepository(products: [response]))
         
         let products = try await service.fetchProducts()
         
@@ -60,10 +72,51 @@ struct ProductsServiceImplementationTests {
         #expect(products == [expected])
     }
     
+    @Test func passesStaleFlagAndFetchDateThrough() async throws {
+        let fetchedAt = Date(timeIntervalSince1970: 1_700_000_000)
+        let snapshot = ProductsSnapshot(
+            products: [ProductResponse(id: 1, title: "Socks", isInStock: true)],
+            fetchedAt: fetchedAt,
+            isStale: true
+        )
+        let service = ProductsServiceImplementation(repository: StubProductsRepository(result: .success(snapshot)))
+        
+        let loaded = try await service.loadProducts(forceRefresh: false)
+        
+        #expect(loaded.isStale)
+        #expect(loaded.fetchedAt == fetchedAt)
+        #expect(loaded.products.map(\.id) == [1])
+    }
+    
+    @Test(arguments: [true, false])
+    func forwardsForceRefreshToRepository(forceRefresh: Bool) async throws {
+        let received = Mutex<[Bool]>([])
+        let repository = StubProductsRepository(
+            result: .success(ProductsSnapshot(products: [], fetchedAt: .distantPast)),
+            onFetch: { flag in received.withLock { $0.append(flag) } }
+        )
+        
+        _ = try await ProductsServiceImplementation(repository: repository).loadProducts(forceRefresh: forceRefresh)
+        
+        #expect(received.withLock { $0 } == [forceRefresh])
+    }
+    
+    @Test func fetchProductsConvenienceDoesNotForceRefresh() async throws {
+        let received = Mutex<[Bool]>([])
+        let repository = StubProductsRepository(
+            result: .success(ProductsSnapshot(products: [], fetchedAt: .distantPast)),
+            onFetch: { flag in received.withLock { $0.append(flag) } }
+        )
+        
+        _ = try await ProductsServiceImplementation(repository: repository).fetchProducts()
+        
+        #expect(received.withLock { $0 } == [false])
+    }
+    
     @Test(arguments: [nil, "", "<p> </p>"])
     func mapsMissingOrEmptyDescriptionToNil(html: String?) async throws {
         let response = ProductResponse(id: 1, title: "Socks", descriptionHTML: html, isInStock: true)
-        let service = ProductsServiceImplementation(repository: StubProductsRepository(result: .success([response])))
+        let service = ProductsServiceImplementation(repository: StubProductsRepository(products: [response]))
         
         let product = try #require(try await service.fetchProducts().first)
         
@@ -72,7 +125,7 @@ struct ProductsServiceImplementationTests {
     
     @Test func mapsMissingColourToNoSwatches() async throws {
         let response = ProductResponse(id: 1, title: "Socks", isInStock: true)
-        let service = ProductsServiceImplementation(repository: StubProductsRepository(result: .success([response])))
+        let service = ProductsServiceImplementation(repository: StubProductsRepository(products: [response]))
         
         let product = try #require(try await service.fetchProducts().first)
         

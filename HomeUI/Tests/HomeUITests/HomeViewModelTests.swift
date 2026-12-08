@@ -61,6 +61,31 @@ struct HomeViewModelTests {
         #expect(viewModel.suggestions.state == .loaded([Self.socks]))
     }
     
+    @Test func suggestsFromNoPurchasesWhenPurchasesFail() async {
+        let receivedPurchases = Mutex<[Product]?>(nil)
+        let viewModel = HomeViewModel(
+            recentPurchasesService: MockRecentPurchasesService(result: .failure(.offline)),
+            suggestionsService: MockSuggestionsService { purchases throws(ProductsServiceError) in
+                receivedPurchases.withLock { $0 = purchases }
+                return []
+            },
+            profile: UserProfile()
+        )
+        
+        await viewModel.loadIfNeeded()
+        
+        #expect(receivedPurchases.withLock(\.self) == [])
+    }
+    
+    @Test func reportsEmptySectionsWhenNothingIsReturned() async {
+        let viewModel = Self.viewModel(purchases: .success([]), suggestions: .success([]))
+        
+        await viewModel.loadIfNeeded()
+        
+        #expect(viewModel.recentPurchases.state == .loaded([]))
+        #expect(viewModel.suggestions.state == .loaded([]))
+    }
+    
     @Test(arguments: [ProductsServiceError.offline, .unavailable])
     func showsSuggestionErrors(error: ProductsServiceError) async {
         let viewModel = Self.viewModel(suggestions: .failure(error))

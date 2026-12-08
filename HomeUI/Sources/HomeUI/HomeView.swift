@@ -1,5 +1,6 @@
 import ProductsServiceInterface
 import ProductsUI
+import ProductsUIComponents
 import RecentPurchasesUI
 import SharedUI
 import SuggestionsUI
@@ -24,10 +25,17 @@ public struct HomeView: View {
                             .foregroundStyle(.secondary)
                     }
                     .bp_contentMargins(for: .container, edges: .horizontal)
+                    if let fetchedAt = viewModel.staleFetchedAt {
+                        StaleDataBanner(fetchedAt: fetchedAt, retry: viewModel.retry)
+                            .bp_contentMargins(for: .container, edges: .horizontal)
+                    }
                     RecentPurchasesSection(viewModel: viewModel.recentPurchases, retry: viewModel.retry)
                     SuggestionsSection(viewModel: viewModel.suggestions, retry: viewModel.retry)
                 }
-                .padding(.vertical)
+                .bp_contentMargins(for: .container, edges: .vertical)
+            }
+            .refreshable {
+                await viewModel.refresh()
             }
             .navigationTitle("Home")
             .navigationBarTitleDisplayMode(.inline)
@@ -42,7 +50,6 @@ public struct HomeView: View {
 }
 
 #if DEBUG
-import ProductsUIComponents
 import RecentPurchasesServiceMocks
 import SuggestionsServiceMocks
 

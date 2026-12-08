@@ -8,6 +8,7 @@ import ProductsUIComponents
 public final class ProductsViewModel {
     private(set) var state: LoadState<[Product]> = .idle
     private(set) var filterOptions = ProductFilterOptions()
+    private(set) var staleFetchedAt: Date?
     var searchText = ""
     var filter = ProductFilter()
     public var isSearchPresented = false
@@ -38,18 +39,26 @@ public final class ProductsViewModel {
         return "\(count) \(count == 1 ? "product" : "products")"
     }
     
+    var isShowingStaleData: Bool {
+        staleFetchedAt != nil
+    }
+    
     func loadIfNeeded() async {
         guard state == .idle else { return }
         await load()
     }
     
     func retry() async {
-        await load()
+        await load(forceRefresh: true)
+    }
+    
+    func retryStale() async {
+        await refresh()
     }
     
     func refresh() async {
         do {
-            apply(try await service.fetchProducts())
+            apply(try await service.loadProducts(forceRefresh: true))
         } catch {
             guard state.value == nil, !Task.isCancelled else { return }
             state = .failed(error)
@@ -73,18 +82,19 @@ public final class ProductsViewModel {
         searchText.split(whereSeparator: \.isWhitespace)
     }
     
-    private func load() async {
+    private func load(forceRefresh: Bool = false) async {
         state = .loading
         do {
-            apply(try await service.fetchProducts())
+            apply(try await service.loadProducts(forceRefresh: forceRefresh))
         } catch {
             state = Task.isCancelled ? .idle : .failed(error)
         }
     }
     
-    private func apply(_ products: [Product]) {
-        state = .loaded(products)
-        filterOptions = ProductFilterOptions(products: products)
+    private func apply(_ loaded: LoadedProducts) {
+        state = .loaded(loaded.products)
+        filterOptions = ProductFilterOptions(products: loaded.products)
+        staleFetchedAt = loaded.isStale ? loaded.fetchedAt : nil
     }
     
     private func matchesSearch(_ product: Product) -> Bool {

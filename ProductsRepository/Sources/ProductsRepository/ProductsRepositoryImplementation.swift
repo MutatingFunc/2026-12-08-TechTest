@@ -2,18 +2,65 @@ import Foundation
 import OSLog
 import ProductsRepositoryInterface
 
-public struct ProductsRepositoryImplementation: ProductsRepository {
+public actor ProductsRepositoryImplementation: ProductsRepository {
+    public static let cacheLifetime: TimeInterval = 5 * 60
+    
     private static let logger = Logger(subsystem: "ProductsRepository", category: "Decoding")
     
     private let session: URLSession
     private let url: URL
+    private let store: ProductsStore
+    private let now: @Sendable () -> Date
+    private var hasFetchedSinceLaunch = false
     
-    public init(session: URLSession, url: URL = ProductsEndpoint.url) {
+    public init(
+        session: URLSession,
+        url: URL = ProductsEndpoint.url,
+        store: ProductsStore,
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.session = session
         self.url = url
+        self.store = store
+        self.now = now
     }
     
-    public func fetchProducts() async throws(ProductsRepositoryError) -> [ProductResponse] {
+    public func fetchProducts(forceRefresh: Bool) async throws(ProductsRepositoryError) -> ProductsSnapshot {
+        let cached = await loadCache()
+        if !forceRefresh, hasFetchedSinceLaunch, let cached, now().timeIntervalSince(cached.fetchedAt) < Self.cacheLifetime {
+            return ProductsSnapshot(products: cached.products, fetchedAt: cached.fetchedAt)
+        }
+        
+        do {
+            let products = try await fetchFromNetwork()
+            let fetchedAt = now()
+            hasFetchedSinceLaunch = true
+            await saveCache(products, fetchedAt: fetchedAt)
+            return ProductsSnapshot(products: products, fetchedAt: fetchedAt)
+        } catch {
+            guard let cached else { throw error }
+            return ProductsSnapshot(products: cached.products, fetchedAt: cached.fetchedAt, isStale: true)
+        }
+    }
+    
+    private func loadCache() async -> CachedProducts? {
+        do {
+            return try await store.load()
+        } catch {
+            Self.logger.error("Failed to read the products cache: \(String(describing: error))")
+            return nil
+        }
+    }
+    
+    private func saveCache(_ products: [ProductResponse], fetchedAt: Date) async {
+        do {
+            try await store.replace(with: products, fetchedAt: fetchedAt)
+        } catch {
+            Self.logger.error("Failed to write the products cache: \(String(describing: error))")
+        }
+    }
+    
+    private func fetchFromNetwork() async throws(ProductsRepositoryError) -> [ProductResponse] {
         let data: Data
         let response: URLResponse
         do {

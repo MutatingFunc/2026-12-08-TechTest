@@ -24,7 +24,8 @@ public final class RootViewModel {
         home = HomeViewModel(
             recentPurchasesService: recentPurchasesService,
             suggestionsService: suggestionsService,
-            profile: profile
+            profile: profile,
+            productsService: productsService
         )
         products = ProductsViewModel(service: productsService)
         settings = SettingsViewModel(profile: profile)

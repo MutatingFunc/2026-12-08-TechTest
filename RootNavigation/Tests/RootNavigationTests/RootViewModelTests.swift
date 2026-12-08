@@ -45,6 +45,12 @@ struct RootViewModelTests {
         #expect(viewModel.selectedTab == expected)
     }
     
+    @Test func mapsEachTabToADistinctShortcut() {
+        let shortcuts = AppTab.allCases.map(\.keyboardShortcut.character)
+        
+        #expect(Set(shortcuts).count == AppTab.allCases.count)
+    }
+    
     @Test func sharesTheProfileBetweenHomeAndSettings() {
         let viewModel = Self.viewModel()
         

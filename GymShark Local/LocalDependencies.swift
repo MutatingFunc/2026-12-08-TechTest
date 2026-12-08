@@ -17,7 +17,10 @@ struct LocalDependencies: AppDependencies {
     
     init() {
         productsService = ProductsServiceImplementation(
-            repository: ProductsRepositoryImplementation(session: .mock(stubbing: [ProductsStubURLProtocol.self]))
+            repository: ProductsRepositoryImplementation(
+                session: .mock(stubbing: [ProductsStubURLProtocol.self]),
+                store: .inMemory()
+            )
         )
         recentPurchasesService = RecentPurchasesServiceImplementation(productsService: productsService)
         suggestionsService = SuggestionsServiceImplementation(productsService: productsService)

@@ -44,4 +44,25 @@ struct SuggestionsViewModelTests {
         
         #expect(viewModel.state == .failed(error))
     }
+    
+    @Test func loadsAnEmptySuggestionList() async {
+        let viewModel = SuggestionsViewModel(service: MockSuggestionsService(result: .success([])))
+        
+        await viewModel.load(basedOn: [Self.leggings])
+        
+        #expect(viewModel.state == .loaded([]))
+    }
+    
+    @Test func returnsToIdleWhenCancelledDuringLoad() async {
+        let viewModel = SuggestionsViewModel(service: MockSuggestionsService { _ throws(ProductsServiceError) in
+            try? await Task.sleep(for: .seconds(60))
+            throw .unavailable
+        })
+        let task = Task { await viewModel.load(basedOn: []) }
+        
+        task.cancel()
+        await task.value
+        
+        #expect(viewModel.state == .idle)
+    }
 }

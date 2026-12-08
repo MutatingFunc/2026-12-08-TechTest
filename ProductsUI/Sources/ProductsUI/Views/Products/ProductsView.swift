@@ -15,6 +15,12 @@ public struct ProductsView: View {
     public var body: some View {
         NavigationStack {
             content
+                .safeAreaInset(edge: .top) {
+                    if let fetchedAt = viewModel.staleFetchedAt {
+                        StaleDataBanner(fetchedAt: fetchedAt, retry: viewModel.retryStale)
+                            .scenePadding(.horizontal)
+                    }
+                }
                 .navigationTitle("Products")
                 .searchable(text: $viewModel.searchText, isPresented: $viewModel.isSearchPresented, prompt: "Title, type or colour")
                 .toolbar {
@@ -48,10 +54,22 @@ public struct ProductsView: View {
         case .idle, .loading:
             ProgressView("Loading Products")
         case .failed(let error):
-            ErrorStateView(error: error, retry: viewModel.retry)
+            ScrollView {
+                ErrorStateView(error: error, retry: viewModel.retry)
+                    .containerRelativeFrame(.vertical)
+            }
+            .refreshable {
+                await viewModel.retry()
+            }
         case .loaded:
             if let emptyState = viewModel.emptyState {
-                ProductsEmptyStateView(emptyState: emptyState, clearFilters: viewModel.clearFilters)
+                ScrollView {
+                    ProductsEmptyStateView(emptyState: emptyState, clearFilters: viewModel.clearFilters)
+                        .containerRelativeFrame(.vertical)
+                }
+                .refreshable {
+                    await viewModel.refresh()
+                }
             } else {
                 ProductGrid(products: viewModel.visibleProducts)
                     .refreshable {

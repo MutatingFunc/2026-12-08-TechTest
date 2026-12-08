@@ -9,7 +9,7 @@ struct ProductsRepositoryImplementationTests {
     private let session = URLSession.mock(stubbing: [RepositoryTestStub.self])
     
     private func fetch(from url: URL) async throws(ProductsRepositoryError) -> [ProductResponse] {
-        try await ProductsRepositoryImplementation(session: session, url: url).fetchProducts()
+        try await ProductsRepositoryImplementation(session: session, url: url, store: .inMemory()).fetchProducts().products
     }
     
     @Test func mapsAllProductFields() async throws {

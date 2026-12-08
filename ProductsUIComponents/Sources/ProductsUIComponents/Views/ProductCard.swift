@@ -17,13 +17,17 @@ struct ProductCard: View {
                     .font(.subheadline)
                     .monospacedDigit()
             }
-            ColourSwatches(colours: presentation.colours, text: presentation.colourText)
+            if !presentation.colours.isEmpty || presentation.colourText != nil {
+                ColourSwatches(colours: presentation.colours, text: presentation.colourText)
+            }
             if !presentation.isInStock {
                 Label(presentation.stockText, systemImage: "xmark.circle")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            LabelChips(labels: presentation.labels)
+            if !presentation.labels.isEmpty {
+                LabelChips(labels: presentation.labels)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(.rect)

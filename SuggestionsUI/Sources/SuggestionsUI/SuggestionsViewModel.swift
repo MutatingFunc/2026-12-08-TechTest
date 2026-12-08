@@ -22,4 +22,13 @@ public final class SuggestionsViewModel {
             state = Task.isCancelled ? .idle : .failed(error)
         }
     }
+    
+    public func refresh(basedOn purchases: [Product]) async {
+        do {
+            state = .loaded(try await service.fetchSuggestions(basedOn: purchases))
+        } catch {
+            guard state.value == nil, !Task.isCancelled else { return }
+            state = .failed(error)
+        }
+    }
 }

@@ -3,13 +3,15 @@ import ProductsServiceInterface
 import Testing
 
 struct ErrorPresentationTests {
-    @Test func distinguishesOfflineFromUnavailable() {
-        let offline = ErrorPresentation(ProductsServiceError.offline)
-        let unavailable = ErrorPresentation(ProductsServiceError.unavailable)
+    @Test(arguments: [
+        (ProductsServiceError.offline, "You're Offline", "Check your connection, then try again.", "wifi.slash"),
+        (.unavailable, "Products Unavailable", "Something went wrong loading products. Try again in a moment.", "exclamationmark.triangle"),
+    ])
+    func presentsEachError(error: ProductsServiceError, title: String, message: String, systemImage: String) {
+        let presentation = ErrorPresentation(error)
         
-        #expect(offline.title == "You're Offline")
-        #expect(offline.systemImage == "wifi.slash")
-        #expect(unavailable.title == "Products Unavailable")
-        #expect(unavailable.systemImage == "exclamationmark.triangle")
+        #expect(presentation.title == title)
+        #expect(presentation.message == message)
+        #expect(presentation.systemImage == systemImage)
     }
 }

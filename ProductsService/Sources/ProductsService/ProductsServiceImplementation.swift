@@ -9,9 +9,14 @@ public struct ProductsServiceImplementation: ProductsService {
         self.repository = repository
     }
     
-    public func fetchProducts() async throws(ProductsServiceError) -> [Product] {
+    public func loadProducts(forceRefresh: Bool) async throws(ProductsServiceError) -> LoadedProducts {
         do {
-            return try await repository.fetchProducts().map(Product.init)
+            let snapshot = try await repository.fetchProducts(forceRefresh: forceRefresh)
+            return LoadedProducts(
+                products: snapshot.products.map(Product.init),
+                fetchedAt: snapshot.fetchedAt,
+                isStale: snapshot.isStale
+            )
         } catch {
             throw ProductsServiceError(error)
         }

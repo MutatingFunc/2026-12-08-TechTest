@@ -81,6 +81,60 @@ struct ProductsViewModelTests {
         #expect(viewModel.state == .loaded(TestProducts.all))
     }
     
+    @Test func refreshReplacesProductsAndFilterOptions() async {
+        let refreshed = [TestProducts.crewSocks]
+        let attempts = Mutex(0)
+        let service = MockProductsService { () throws(ProductsServiceError) in
+            let attempt = attempts.withLock { $0 += 1; return $0 }
+            return attempt == 1 ? TestProducts.all : refreshed
+        }
+        let viewModel = ProductsViewModel(service: service)
+        await viewModel.loadIfNeeded()
+        
+        await viewModel.refresh()
+        
+        #expect(viewModel.state == .loaded(refreshed))
+        #expect(viewModel.filterOptions.types == ["Socks"])
+    }
+    
+    @Test func refreshWithoutProductsReportsTheError() async {
+        let viewModel = ProductsViewModel(service: MockProductsService(result: .failure(.offline)))
+        
+        await viewModel.refresh()
+        
+        #expect(viewModel.state == .failed(.offline))
+    }
+    
+    @Test func doesNotFetchAgainAfterAFailureOnLoadIfNeeded() async {
+        let fetchCount = Mutex(0)
+        let service = MockProductsService { () throws(ProductsServiceError) in
+            fetchCount.withLock { $0 += 1 }
+            throw .offline
+        }
+        let viewModel = ProductsViewModel(service: service)
+        
+        await viewModel.loadIfNeeded()
+        await viewModel.loadIfNeeded()
+        
+        #expect(fetchCount.withLock(\.self) == 1)
+        #expect(viewModel.state == .failed(.offline))
+    }
+    
+    @Test(arguments: [ProductsServiceError.offline, .unavailable])
+    func returnsToIdleWhenCancelledDuringLoad(error: ProductsServiceError) async {
+        let service = MockProductsService { () throws(ProductsServiceError) in
+            try? await Task.sleep(for: .seconds(60))
+            throw error
+        }
+        let viewModel = ProductsViewModel(service: service)
+        let task = Task { await viewModel.loadIfNeeded() }
+        
+        task.cancel()
+        await task.value
+        
+        #expect(viewModel.state == .idle)
+    }
+    
     @Test(arguments: [
         ("", [1, 2, 3]),
         ("speed", [1]),
@@ -154,6 +208,32 @@ struct ProductsViewModelTests {
         viewModel.filter = ProductFilter(inStockOnly: true)
         
         #expect(viewModel.emptyState == .noSearchResults("hoodie"))
+    }
+    
+    @Test(arguments: ["hoodie", "  hoodie  "])
+    func reportsNoSearchResultsWithTheTrimmedQuery(query: String) async {
+        let viewModel = await Self.loadedViewModel()
+        
+        viewModel.searchText = query
+        
+        #expect(viewModel.emptyState == .noSearchResults("hoodie"))
+    }
+    
+    @Test func reportsAnEmptyCatalogueEvenWhileSearching() async {
+        let viewModel = await Self.loadedViewModel([])
+        
+        viewModel.searchText = "socks"
+        
+        #expect(viewModel.emptyState == .noProducts)
+    }
+    
+    @Test func reportsNoEmptyStateBeforeLoadingOrOnFailure() async {
+        let idle = ProductsViewModel(service: MockProductsService(result: .success([])))
+        let failed = ProductsViewModel(service: MockProductsService(result: .failure(.unavailable)))
+        await failed.loadIfNeeded()
+        
+        #expect(idle.emptyState == nil)
+        #expect(failed.emptyState == nil)
     }
     
     @Test func reportsNoFilterResultsWhenSearchAloneWouldMatch() async {

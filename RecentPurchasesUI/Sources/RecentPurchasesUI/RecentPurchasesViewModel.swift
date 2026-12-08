@@ -26,4 +26,17 @@ public final class RecentPurchasesViewModel {
             return []
         }
     }
+    
+    @discardableResult
+    public func refresh() async -> [Product] {
+        do {
+            let purchases = try await service.fetchRecentPurchases()
+            state = .loaded(purchases)
+            return purchases
+        } catch {
+            guard state.value == nil, !Task.isCancelled else { return state.value ?? [] }
+            state = .failed(error)
+            return []
+        }
+    }
 }

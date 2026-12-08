@@ -48,7 +48,7 @@ public struct ProductDetailView: View {
                     .bp_contentMargins(for: .container, edges: .horizontal)
                 }
             }
-            .padding(.bottom)
+            .bp_contentMargins(for: .container, edges: .bottom)
         }
         .navigationTitle(presentation.title)
         .navigationBarTitleDisplayMode(.inline)

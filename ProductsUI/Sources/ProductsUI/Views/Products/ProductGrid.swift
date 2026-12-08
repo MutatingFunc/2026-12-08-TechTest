@@ -22,7 +22,7 @@ struct ProductGrid: View {
                 }
             }
             .bp_contentMargins(for: .container, edges: .horizontal)
-            .padding(.vertical)
+            .bp_contentMargins(for: .container, edges: .vertical)
         }
     }
 }
