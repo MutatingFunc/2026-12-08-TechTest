@@ -6,16 +6,16 @@ import ProductsServiceInterface
 import SharedMocks
 
 struct LocalDependencies: AppDependencies {
-    private static let imageStubRegistration: () = {
-        URLProtocol.registerClass(LocalImageStubURLProtocol.self)
-    }()
-    
     var productsService: any ProductsService
+    var recentPurchasesService: any RecentPurchasesService
+    var suggestionsService: any SuggestionsService
+    var imageSession = URLSession.mock(stubbing: [LocalImageStubURLProtocol.self])
     
     init() {
-        Self.imageStubRegistration
         productsService = ProductsServiceImplementation(
             repository: ProductsRepositoryImplementation(session: .mock(stubbing: [ProductsStubURLProtocol.self]))
         )
+        recentPurchasesService = RecentPurchasesServiceImplementation(productsService: productsService)
+        suggestionsService = SuggestionsServiceImplementation(productsService: productsService)
     }
 }

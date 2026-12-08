@@ -1,3 +1,4 @@
+import ProductsUI
 import SwiftUI
 
 @main struct MyApp: App {
@@ -9,7 +10,15 @@ import SwiftUI
     
     var body: some Scene {
         WindowGroup {
-            ContentView(productsService: dependencies.productsService)
+            RootView(
+                productsService: dependencies.productsService,
+                recentPurchasesService: dependencies.recentPurchasesService,
+                suggestionsService: dependencies.suggestionsService,
+                imageSession: dependencies.imageSession
+            )
+        }
+        .commands {
+            ProductsCommands()
         }
     }
 }

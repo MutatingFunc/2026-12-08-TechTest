@@ -23,7 +23,8 @@ final class RepositoryTestStub: StubURLProtocol {
                 "price": 50,
                 "inStock": true,
                 "labels": ["going-fast", "unannounced-label"],
-                "featuredMedia": {"src": "https://cdn.test/featured.jpg"},
+                "gender": ["f", "m"],
+                "featuredMedia": {"src": "https://cdn.test/featured.jpg", "created_at": "2022-04-06T15:19:54+01:00"},
                 "media": [{"src": "https://cdn.test/featured.jpg"}, {"src": "https://cdn.test/back.jpg"}],
                 "availableSizes": [{"size": "xs", "inStock": true}, {"size": "s", "inStock": false}]
             }]}
@@ -40,6 +41,7 @@ final class RepositoryTestStub: StubURLProtocol {
                 "colour": 5,
                 "price": "50",
                 "labels": [1, 2],
+                "gender": "f",
                 "featuredMedia": "not an object",
                 "media": "not an array",
                 "availableSizes": [{"size": "m", "inStock": true}, {"size": 7}]
@@ -50,7 +52,7 @@ final class RepositoryTestStub: StubURLProtocol {
                 "id": 4,
                 "title": "Shorts",
                 "inStock": true,
-                "featuredMedia": {"src": "not a url"},
+                "featuredMedia": {"src": "not a url", "created_at": "yesterday"},
                 "media": [{"src": ""}, {"src": null}, {"src": "ftp://cdn.test/file.jpg"}, {"src": "http://cdn.test/plain.jpg"}, {"src": "https://cdn.test/valid.jpg"}]
             }]}
             """#),

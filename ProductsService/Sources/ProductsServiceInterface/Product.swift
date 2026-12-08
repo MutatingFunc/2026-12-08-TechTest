@@ -9,11 +9,14 @@ public struct Product: Identifiable, Hashable, Sendable {
     public var type: String?
     public var colourName: String?
     public var colours: [Color]
+    public var baseColourNames: [String]
     public var fit: String?
     public var price: Price?
     public var isInStock: Bool
     public var labels: [ProductLabel]
+    public var gender: [String]
     public var featuredImageURL: URL?
+    public var featuredImageCreatedAt: Date?
     public var imageURLs: [URL]
     public var sizes: [ProductSize]
     
@@ -24,11 +27,14 @@ public struct Product: Identifiable, Hashable, Sendable {
         type: String? = nil,
         colourName: String? = nil,
         colours: [Color] = [],
+        baseColourNames: [String] = [],
         fit: String? = nil,
         price: Price? = nil,
         isInStock: Bool,
         labels: [ProductLabel] = [],
+        gender: [String] = [],
         featuredImageURL: URL? = nil,
+        featuredImageCreatedAt: Date? = nil,
         imageURLs: [URL] = [],
         sizes: [ProductSize] = []
     ) {
@@ -38,11 +44,14 @@ public struct Product: Identifiable, Hashable, Sendable {
         self.type = type
         self.colourName = colourName
         self.colours = colours
+        self.baseColourNames = baseColourNames
         self.fit = fit
         self.price = price
         self.isInStock = isInStock
         self.labels = labels
+        self.gender = gender
         self.featuredImageURL = featuredImageURL
+        self.featuredImageCreatedAt = featuredImageCreatedAt
         self.imageURLs = imageURLs
         self.sizes = sizes
     }

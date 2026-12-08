@@ -17,21 +17,21 @@
       "target" : {
         "containerPath" : "container:ProductsService",
         "identifier" : "ProductsServiceTests",
-        "name" : "ProductsServiceTests"
+        "name" : "Missing Target"
       }
     },
     {
       "target" : {
         "containerPath" : "container:ProductsUI",
         "identifier" : "ProductsUITests",
-        "name" : "ProductsUITests"
+        "name" : "Missing Target"
       }
     },
     {
       "target" : {
         "containerPath" : "container:ProductsRepository",
         "identifier" : "ProductsRepositoryTests",
-        "name" : "ProductsRepositoryTests"
+        "name" : "Missing Target"
       }
     }
   ],

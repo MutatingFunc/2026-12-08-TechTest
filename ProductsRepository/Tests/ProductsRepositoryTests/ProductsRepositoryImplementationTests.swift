@@ -25,7 +25,9 @@ struct ProductsRepositoryImplementationTests {
             price: Price(amount: 50, currencyCode: "GBP"),
             isInStock: true,
             labels: [.goingFast, ProductLabel(rawValue: "unannounced-label")],
+            gender: ["f", "m"],
             featuredImageURL: URL(string: "https://cdn.test/featured.jpg"),
+            featuredImageCreatedAt: Date(timeIntervalSince1970: 1_649_254_794),
             imageURLs: [
                 try #require(URL(string: "https://cdn.test/featured.jpg")),
                 try #require(URL(string: "https://cdn.test/back.jpg")),
@@ -60,6 +62,7 @@ struct ProductsRepositoryImplementationTests {
         let product = try #require(try await fetch(from: RepositoryTestStub.invalidImagesURL).first)
         
         #expect(product.featuredImageURL == nil)
+        #expect(product.featuredImageCreatedAt == nil)
         #expect(product.imageURLs == [
             try #require(URL(string: "http://cdn.test/plain.jpg")),
             try #require(URL(string: "https://cdn.test/valid.jpg")),

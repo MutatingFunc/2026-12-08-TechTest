@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/pointfreeco/swift-snapshot-testing.git",
+      "version": {
+        "up-to-next-major-version": "1.19.7",
+      },
+    },
+  ],
   "files": [
     { "path": "LocalTestPlan.xctestplan" },
     { "path": "TestPlan.xctestplan" },
@@ -17,7 +26,7 @@
     { "path": "ProductsRepository" },
     { "path": "ProductsService" },
     { "path": "ProductsUI" },
-    { "kind": "folder", "path": "GymShark Tech Test", "target-membership": [ "GymShark Tech Test", "GymShark Local" ] },
+    { "kind": "folder", "path": "GymShark Tech Test", "target-membership": [ "GymShark Local", "GymShark Tech Test" ] },
     { "kind": "folder", "path": "GymShark Live", "target-membership": [ "GymShark Tech Test" ] },
     { "kind": "folder", "path": "GymShark Local", "target-membership": [ "GymShark Local" ] },
     { "kind": "group", "name": "Frameworks" },
@@ -91,8 +100,7 @@
         "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
       },
-    },
-    {
+    }, {
       "name": "GymShark Local",
       "id": "000000000000000200000000",
       "product": "Products/GymShark Local.app",

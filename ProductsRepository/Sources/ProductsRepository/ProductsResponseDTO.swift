@@ -14,12 +14,13 @@ struct ProductDTO: Decodable {
     var fit: String?
     var price: Decimal?
     var labels: [String]?
+    var gender: [String]?
     var featuredMedia: MediaDTO?
     var media: [MediaDTO]?
     var availableSizes: [Lossy<SizeDTO>]?
     
     private enum CodingKeys: String, CodingKey {
-        case id, title, inStock, description, type, colour, fit, price, labels, featuredMedia, media, availableSizes
+        case id, title, inStock, description, type, colour, fit, price, labels, gender, featuredMedia, media, availableSizes
     }
     
     init(from decoder: any Decoder) throws {
@@ -33,6 +34,7 @@ struct ProductDTO: Decodable {
         fit = container.decodeLeniently(String.self, forKey: .fit)
         price = container.decodeLeniently(Decimal.self, forKey: .price)
         labels = container.decodeLeniently([String].self, forKey: .labels)
+        gender = container.decodeLeniently([String].self, forKey: .gender)
         featuredMedia = container.decodeLeniently(MediaDTO.self, forKey: .featuredMedia)
         media = container.decodeLeniently([MediaDTO].self, forKey: .media)
         availableSizes = container.decodeLeniently([Lossy<SizeDTO>].self, forKey: .availableSizes)
@@ -41,14 +43,18 @@ struct ProductDTO: Decodable {
 
 struct MediaDTO: Decodable {
     var src: String?
+    var createdAt: Date?
     
     private enum CodingKeys: String, CodingKey {
         case src
+        case createdAt = "created_at"
     }
     
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         src = container.decodeLeniently(String.self, forKey: .src)
+        createdAt = container.decodeLeniently(String.self, forKey: .createdAt)
+            .flatMap { try? Date($0, strategy: .iso8601) }
     }
 }
 

@@ -28,11 +28,14 @@ extension Product {
             type: response.type,
             colourName: response.colour,
             colours: response.colour.map(ColourParser.colours(in:)) ?? [],
+            baseColourNames: response.colour.map(ColourParser.baseColourNames(in:)) ?? [],
             fit: response.fit,
             price: response.price,
             isInStock: response.isInStock,
             labels: response.labels,
+            gender: response.gender,
             featuredImageURL: response.featuredImageURL,
+            featuredImageCreatedAt: response.featuredImageCreatedAt,
             imageURLs: response.imageURLs,
             sizes: response.sizes
         )

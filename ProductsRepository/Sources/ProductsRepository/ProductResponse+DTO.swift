@@ -15,7 +15,9 @@ extension ProductResponse {
             price: dto.price.map { Price(amount: $0, currencyCode: "GBP") },
             isInStock: dto.inStock,
             labels: (dto.labels ?? []).map(ProductLabel.init(rawValue:)),
+            gender: dto.gender ?? [],
             featuredImageURL: dto.featuredMedia?.imageURL,
+            featuredImageCreatedAt: dto.featuredMedia?.createdAt,
             imageURLs: (dto.media ?? []).compactMap(\.imageURL),
             sizes: (dto.availableSizes ?? []).compactMap { try? $0.result.get() }.map {
                 ProductSize(name: $0.size, isInStock: $0.inStock)

@@ -4,7 +4,16 @@ import ProductsService
 import ProductsServiceInterface
 
 struct LiveDependencies: AppDependencies {
-    var productsService: any ProductsService = ProductsServiceImplementation(
-        repository: ProductsRepositoryImplementation(session: .shared)
-    )
+    var productsService: any ProductsService
+    var recentPurchasesService: any RecentPurchasesService
+    var suggestionsService: any SuggestionsService
+    var imageSession = URLSession.shared
+        
+    init() {
+        productsService = ProductsServiceImplementation(
+            repository: ProductsRepositoryImplementation(session: .shared)
+        )
+        recentPurchasesService = RecentPurchasesServiceImplementation(productsService: productsService)
+        suggestionsService = SuggestionsServiceImplementation(productsService: productsService)
+    }
 }

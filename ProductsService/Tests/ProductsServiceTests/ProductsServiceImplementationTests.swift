@@ -1,6 +1,6 @@
 import Foundation
 import ProductsRepositoryInterface
-import ProductsService
+@testable import ProductsService
 import ProductsServiceInterface
 import Shared
 import SwiftUI
@@ -27,7 +27,9 @@ struct ProductsServiceImplementationTests {
             price: Price(amount: 50, currencyCode: "GBP"),
             isInStock: true,
             labels: [.goingFast],
+            gender: ["f"],
             featuredImageURL: featuredImageURL,
+            featuredImageCreatedAt: Date(timeIntervalSince1970: 1_649_254_794),
             imageURLs: [featuredImageURL],
             sizes: [ProductSize(name: "xs", isInStock: true)]
         )
@@ -43,12 +45,15 @@ struct ProductsServiceImplementationTests {
             description: description,
             type: "Womens Leggings",
             colourName: "Black/Grey",
-            colours: [.black, .gray],
+            colours: ColourParser.colours(in: "Black/Grey"),
+            baseColourNames: ["black", "grey"],
             fit: "Slim",
             price: Price(amount: 50, currencyCode: "GBP"),
             isInStock: true,
             labels: [.goingFast],
+            gender: ["f"],
             featuredImageURL: featuredImageURL,
+            featuredImageCreatedAt: Date(timeIntervalSince1970: 1_649_254_794),
             imageURLs: [featuredImageURL],
             sizes: [ProductSize(name: "xs", isInStock: true)]
         )
@@ -73,6 +78,7 @@ struct ProductsServiceImplementationTests {
         
         #expect(product.colourName == nil)
         #expect(product.colours.isEmpty)
+        #expect(product.baseColourNames.isEmpty)
     }
     
     @Test(arguments: [

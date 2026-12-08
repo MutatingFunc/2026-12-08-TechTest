@@ -62,8 +62,38 @@ struct ColourParserTests {
         #expect(ColourParser.baseColourNames(in: name).isEmpty)
     }
     
-    @Test func mapsBaseColourNamesToPaletteColours() {
-        #expect(ColourParser.colours(in: "Black/Grey") == [.black, .gray])
+    @Test(arguments: [
+        ("Black/Grey", ["Black", "Grey"]),
+        ("Savanna | Griffin Green", ["Griffin Green"]),
+        ("Court Blue/Moonstone Blue/White", ["Court Blue", "Moonstone Blue", "White"]),
+        (" Navy ", ["Navy"]),
+        ("Savanna |", []),
+        ("", []),
+    ])
+    func splitsNamesIntoColourParts(name: String, expected: [String]) {
+        #expect(ColourParser.parts(in: name) == expected)
+    }
+    
+    @Test func mapsCompoundNamesToOneSwatchPerPart() {
+        let expected = [ColourPalette.colour(forPart: "Black"), ColourPalette.colour(forPart: "Grey")]
+        
+        #expect(ColourParser.colours(in: "Black/Grey") == expected.compactMap(\.self))
+    }
+    
+    @Test func mapsPrintNamesToTheirColourPart() {
+        #expect(ColourParser.colours(in: "Savanna | Griffin Green") == [ColourPalette.colour(forPart: "Griffin Green")].compactMap(\.self))
+    }
+    
+    @Test(arguments: [("Mystery Blue", "Blue"), ("Deep Sea Navy", "Navy"), ("Chocolate Brown", "Brown")])
+    func fallsBackToBaseColourForUnknownParts(name: String, base: String) throws {
+        let baseColour = try #require(ColourPalette.colour(forPart: base))
+        
+        #expect(ColourParser.colours(in: name) == [baseColour])
+    }
+    
+    @Test(arguments: ["Mystery", "Gray", ""])
+    func mapsPartsWithoutBaseColourToNoSwatch(name: String) {
+        #expect(ColourParser.colours(in: name).isEmpty)
     }
     
     @Test func ignoresCase() {

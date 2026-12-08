@@ -3,6 +3,10 @@
 
 import PackageDescription
 
+let swiftSettings: [SwiftSetting] = [
+    .enableUpcomingFeature("ApproachableConcurrency"),
+]
+
 let package = Package(
     name: "ProductsUI",
     platforms: [.iOS(.v26)],
@@ -15,6 +19,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../ProductsService"),
+        .package(path: "../Shared"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -23,17 +28,21 @@ let package = Package(
             name: "ProductsUI",
             dependencies: [
                 .product(name: "ProductsServiceInterface", package: "ProductsService"),
+                .product(name: "ProductsServiceMocks", package: "ProductsService"),
+                .product(name: "Shared", package: "Shared"),
             ],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
-            ],
+            swiftSettings: swiftSettings,
         ),
         .testTarget(
             name: "ProductsUITests",
-            dependencies: ["ProductsUI"],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+            dependencies: [
+                "ProductsUI",
+                .product(name: "ProductsServiceInterface", package: "ProductsService"),
+                .product(name: "ProductsServiceMocks", package: "ProductsService"),
+                .product(name: "Shared", package: "Shared"),
+                .product(name: "SharedMocks", package: "Shared"),
             ],
+            swiftSettings: swiftSettings,
         ),
     ]
 )
