@@ -1,4 +1,6 @@
 import ProductsServiceInterface
+import ProductsUIComponents
+import SharedUI
 import SwiftUI
 
 struct ProductGrid: View {
@@ -19,7 +21,7 @@ struct ProductGrid: View {
                     ProductLink(product: product)
                 }
             }
-            .containerMargins()
+            .bp_contentMargins(for: .container, edges: .horizontal)
             .padding(.vertical)
         }
     }

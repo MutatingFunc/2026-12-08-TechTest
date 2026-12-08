@@ -44,10 +44,12 @@ struct ProductDTO: Decodable {
 struct MediaDTO: Decodable {
     var src: String?
     var createdAt: Date?
-    
+    var alt: String?
+
     private enum CodingKeys: String, CodingKey {
         case src
         case createdAt = "created_at"
+        case alt
     }
     
     init(from decoder: any Decoder) throws {
@@ -55,6 +57,9 @@ struct MediaDTO: Decodable {
         src = container.decodeLeniently(String.self, forKey: .src)
         createdAt = container.decodeLeniently(String.self, forKey: .createdAt)
             .flatMap { try? Date($0, strategy: .iso8601) }
+        alt = container.decodeLeniently(String.self, forKey: .alt)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .flatMap { $0.isEmpty ? nil : $0 }
     }
 }
 

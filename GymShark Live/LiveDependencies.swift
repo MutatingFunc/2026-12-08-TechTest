@@ -2,6 +2,10 @@ import Foundation
 import ProductsRepository
 import ProductsService
 import ProductsServiceInterface
+import RecentPurchasesService
+import RecentPurchasesServiceInterface
+import SuggestionsService
+import SuggestionsServiceInterface
 
 struct LiveDependencies: AppDependencies {
     var productsService: any ProductsService

@@ -1,10 +1,5 @@
 #if DEBUG
-import Foundation
-import ProductsRepository
-import ProductsRepositoryMocks
-import ProductsService
 import ProductsServiceInterface
-import SharedMocks
 
 public struct MockProductsService: ProductsService {
     private let fetch: @Sendable () async throws(ProductsServiceError) -> [Product]
@@ -19,14 +14,6 @@ public struct MockProductsService: ProductsService {
     
     public func fetchProducts() async throws(ProductsServiceError) -> [Product] {
         try await fetch()
-    }
-}
-
-extension MockProductsService {
-    public static var fixture: MockProductsService {
-        let repository = ProductsRepositoryImplementation(session: .mock(stubbing: [ProductsStubURLProtocol.self]))
-        let service = ProductsServiceImplementation(repository: repository)
-        return MockProductsService { () throws(ProductsServiceError) in try await service.fetchProducts() }
     }
 }
 #endif

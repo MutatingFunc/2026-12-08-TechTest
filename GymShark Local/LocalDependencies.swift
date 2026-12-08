@@ -3,6 +3,10 @@ import ProductsRepository
 import ProductsRepositoryMocks
 import ProductsService
 import ProductsServiceInterface
+import RecentPurchasesService
+import RecentPurchasesServiceInterface
+import SuggestionsService
+import SuggestionsServiceInterface
 import SharedMocks
 
 struct LocalDependencies: AppDependencies {

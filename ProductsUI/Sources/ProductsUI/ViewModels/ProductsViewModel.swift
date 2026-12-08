@@ -1,19 +1,20 @@
 import Foundation
 import Observation
 import ProductsServiceInterface
+import ProductsUIComponents
 
 @MainActor
 @Observable
-final class ProductsViewModel {
+public final class ProductsViewModel {
     private(set) var state: LoadState<[Product]> = .idle
     private(set) var filterOptions = ProductFilterOptions()
     var searchText = ""
     var filter = ProductFilter()
-    var isSearchPresented = false
+    public var isSearchPresented = false
     
     @ObservationIgnored private let service: any ProductsService
     
-    init(service: any ProductsService) {
+    public init(service: any ProductsService) {
         self.service = service
     }
     

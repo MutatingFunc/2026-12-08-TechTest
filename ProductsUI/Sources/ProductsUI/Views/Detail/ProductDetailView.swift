@@ -1,16 +1,18 @@
 import ProductsServiceInterface
+import ProductsUIComponents
+import SharedUI
 import SwiftUI
 
-struct ProductDetailView: View {
+public struct ProductDetailView: View {
     @State private var viewModel: ProductDetailViewModel
     
     @ScaledMetric(relativeTo: .body) private var sizeChipWidth = 56
     
-    init(product: Product) {
+    public init(product: Product) {
         _viewModel = State(initialValue: ProductDetailViewModel(product: product))
     }
     
-    var body: some View {
+    public var body: some View {
         let presentation = viewModel.presentation
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
@@ -30,10 +32,10 @@ struct ProductDetailView: View {
                         .foregroundStyle(.secondary)
                     LabelChips(labels: presentation.labels)
                 }
-                .containerMargins()
+                .bp_contentMargins(for: .container, edges: .horizontal)
                 if !viewModel.sizes.isEmpty {
                     sizesSection
-                        .containerMargins()
+                        .bp_contentMargins(for: .container, edges: .horizontal)
                 }
                 if let description = viewModel.description {
                     VStack(alignment: .leading, spacing: 8) {
@@ -43,7 +45,7 @@ struct ProductDetailView: View {
                         Text(description)
                             .font(.body)
                     }
-                    .containerMargins()
+                    .bp_contentMargins(for: .container, edges: .horizontal)
                 }
             }
             .padding(.bottom)
@@ -55,17 +57,16 @@ struct ProductDetailView: View {
     private var imageCarousel: some View {
         ScrollView(.horizontal) {
             LazyHStack(spacing: 8) {
-                ForEach(viewModel.imageURLs, id: \.self) { url in
-                    ProductImage(url: url)
+                ForEach(viewModel.images, id: \.self) { image in
+                    ProductImage(image: image)
                         .containerRelativeFrame(.horizontal) { length, _ in min(length, 520) }
                 }
             }
             .scrollTargetLayout()
-            .containerMargins()
+            .bp_contentMargins(for: .container, edges: .horizontal)
         }
         .scrollTargetBehavior(.viewAligned)
         .scrollIndicators(.hidden)
-        .accessibilityHidden(true)
     }
     
     private var sizesSection: some View {

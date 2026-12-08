@@ -1,13 +1,18 @@
 import ProductsServiceInterface
+import ProductsUIComponents
 import SwiftUI
 
-struct ProductsView: View {
+public struct ProductsView: View {
     @Bindable var viewModel: ProductsViewModel
+    
+    public init(viewModel: ProductsViewModel) {
+        self.viewModel = viewModel
+    }
     
     @SceneStorage("products.searchText") private var storedSearchText = ""
     @SceneStorage("products.filter") private var storedFilter = Data()
     
-    var body: some View {
+    public var body: some View {
         NavigationStack {
             content
                 .navigationTitle("Products")

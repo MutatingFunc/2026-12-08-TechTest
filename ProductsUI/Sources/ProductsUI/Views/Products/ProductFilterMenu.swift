@@ -1,3 +1,4 @@
+import ProductsUIComponents
 import Shared
 import SwiftUI
 

@@ -1,4 +1,3 @@
-import ProductsUI
 import SwiftUI
 
 @main struct MyApp: App {

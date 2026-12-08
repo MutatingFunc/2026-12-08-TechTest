@@ -14,6 +14,7 @@ struct ProductsRepositoryImplementationTests {
     
     @Test func mapsAllProductFields() async throws {
         let products = try await fetch(from: RepositoryTestStub.fullProductURL)
+        let featured = try #require(URL(string: "https://cdn.test/featured.jpg"))
         
         let expected = ProductResponse(
             id: 1,
@@ -26,11 +27,11 @@ struct ProductsRepositoryImplementationTests {
             isInStock: true,
             labels: [.goingFast, ProductLabel(rawValue: "unannounced-label")],
             gender: ["f", "m"],
-            featuredImageURL: URL(string: "https://cdn.test/featured.jpg"),
+            featuredImage: ImageReference(url: featured, altText: "Model wearing navy leggings"),
             featuredImageCreatedAt: Date(timeIntervalSince1970: 1_649_254_794),
-            imageURLs: [
-                try #require(URL(string: "https://cdn.test/featured.jpg")),
-                try #require(URL(string: "https://cdn.test/back.jpg")),
+            images: [
+                ImageReference(url: featured, altText: "Model wearing navy leggings"),
+                ImageReference(url: try #require(URL(string: "https://cdn.test/back.jpg"))),
             ],
             sizes: [
                 ProductSize(name: "xs", isInStock: true),
@@ -61,12 +62,18 @@ struct ProductsRepositoryImplementationTests {
     @Test func keepsOnlyHTTPImageURLsWithAHost() async throws {
         let product = try #require(try await fetch(from: RepositoryTestStub.invalidImagesURL).first)
         
-        #expect(product.featuredImageURL == nil)
+        #expect(product.featuredImage == nil)
         #expect(product.featuredImageCreatedAt == nil)
-        #expect(product.imageURLs == [
+        #expect(product.images.map(\.url) == [
             try #require(URL(string: "http://cdn.test/plain.jpg")),
             try #require(URL(string: "https://cdn.test/valid.jpg")),
         ])
+    }
+    
+    @Test func treatsMissingBlankOrWronglyTypedAltTextAsAbsent() async throws {
+        let product = try #require(try await fetch(from: RepositoryTestStub.invalidImagesURL).first)
+        
+        #expect(product.images.map(\.altText) == [nil, nil])
     }
     
     @Test func dropsProductsMissingRequiredFields() async throws {

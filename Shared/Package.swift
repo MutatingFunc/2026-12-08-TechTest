@@ -17,6 +17,10 @@ let package = Package(
             targets: ["Shared"]
         ),
         .library(
+            name: "SharedUI",
+            targets: ["SharedUI"]
+        ),
+        .library(
             name: "SharedMocks",
             targets: ["SharedMocks"]
         ),
@@ -26,6 +30,10 @@ let package = Package(
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "Shared",
+            swiftSettings: swiftSettings,
+        ),
+        .target(
+            name: "SharedUI",
             swiftSettings: swiftSettings,
         ),
         .target(

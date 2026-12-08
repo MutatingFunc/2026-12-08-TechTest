@@ -24,8 +24,8 @@ final class RepositoryTestStub: StubURLProtocol {
                 "inStock": true,
                 "labels": ["going-fast", "unannounced-label"],
                 "gender": ["f", "m"],
-                "featuredMedia": {"src": "https://cdn.test/featured.jpg", "created_at": "2022-04-06T15:19:54+01:00"},
-                "media": [{"src": "https://cdn.test/featured.jpg"}, {"src": "https://cdn.test/back.jpg"}],
+                "featuredMedia": {"src": "https://cdn.test/featured.jpg", "created_at": "2022-04-06T15:19:54+01:00", "alt": " Model wearing navy leggings "},
+                "media": [{"src": "https://cdn.test/featured.jpg", "alt": "Model wearing navy leggings"}, {"src": "https://cdn.test/back.jpg", "alt": "   "}],
                 "availableSizes": [{"size": "xs", "inStock": true}, {"size": "s", "inStock": false}]
             }]}
             """#),
@@ -53,7 +53,7 @@ final class RepositoryTestStub: StubURLProtocol {
                 "title": "Shorts",
                 "inStock": true,
                 "featuredMedia": {"src": "not a url", "created_at": "yesterday"},
-                "media": [{"src": ""}, {"src": null}, {"src": "ftp://cdn.test/file.jpg"}, {"src": "http://cdn.test/plain.jpg"}, {"src": "https://cdn.test/valid.jpg"}]
+                "media": [{"src": ""}, {"src": null}, {"src": "ftp://cdn.test/file.jpg"}, {"src": "http://cdn.test/plain.jpg", "alt": 5}, {"src": "https://cdn.test/valid.jpg", "alt": ""}]
             }]}
             """#),
         missingRequiredFieldsURL: json(#"""

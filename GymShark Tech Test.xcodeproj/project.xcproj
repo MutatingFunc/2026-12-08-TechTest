@@ -26,6 +26,14 @@
     { "path": "ProductsRepository" },
     { "path": "ProductsService" },
     { "path": "ProductsUI" },
+    { "path": "ProductsUIComponents" },
+    { "path": "RecentPurchasesService" },
+    { "path": "RecentPurchasesUI" },
+    { "path": "SuggestionsService" },
+    { "path": "SuggestionsUI" },
+    { "path": "HomeUI" },
+    { "path": "SettingsUI" },
+    { "path": "RootNavigation" },
     { "kind": "folder", "path": "GymShark Tech Test", "target-membership": [ "GymShark Local", "GymShark Tech Test" ] },
     { "kind": "folder", "path": "GymShark Live", "target-membership": [ "GymShark Tech Test" ] },
     { "kind": "folder", "path": "GymShark Local", "target-membership": [ "GymShark Local" ] },
@@ -46,7 +54,7 @@
       "product": "Products/GymShark Tech Test.app",
       "product-type": "application",
       "dependencies": [
-        { "kind": "package", "product-name": "ProductsUI" },
+        { "kind": "package", "product-name": "RootNavigation" },
       ],
       "build-phases": [
         "compile-sources",
@@ -55,6 +63,9 @@
       ],
       "package-product-members": [
         {
+          "product-name": "HomeUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "ProductsRepository",
           "build-phase": { "build-phase": "frameworks" },
         }, {
@@ -67,7 +78,28 @@
           "product-name": "ProductsUI",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "product-name": "ProductsUIComponents",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "RecentPurchasesService",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "RecentPurchasesServiceInterface",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "RootNavigation",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SettingsUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "Shared",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SuggestionsService",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SuggestionsServiceInterface",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],
@@ -106,7 +138,7 @@
       "product": "Products/GymShark Local.app",
       "product-type": "application",
       "dependencies": [
-        { "kind": "package", "product-name": "ProductsUI" },
+        { "kind": "package", "product-name": "RootNavigation" },
       ],
       "build-phases": [
         "compile-sources",
@@ -115,6 +147,9 @@
       ],
       "package-product-members": [
         {
+          "product-name": "HomeUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "ProductsRepository",
           "build-phase": { "build-phase": "frameworks" },
         }, {
@@ -130,10 +165,31 @@
           "product-name": "ProductsUI",
           "build-phase": { "build-phase": "frameworks" },
         }, {
+          "product-name": "ProductsUIComponents",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "RecentPurchasesService",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "RecentPurchasesServiceInterface",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "RootNavigation",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SettingsUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "Shared",
           "build-phase": { "build-phase": "frameworks" },
         }, {
           "product-name": "SharedMocks",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SuggestionsService",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "SuggestionsServiceInterface",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

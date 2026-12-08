@@ -6,20 +6,21 @@ import Testing
 
 @MainActor
 struct ProductDetailViewModelTests {
-    @Test func listsTheFeaturedImageFirstWithoutDuplicates() throws {
-        let featured = try #require(URL(string: "https://cdn.test/featured.jpg"))
-        let back = try #require(URL(string: "https://cdn.test/back.jpg"))
-        let product = Product(id: 1, title: "Socks", isInStock: true, featuredImageURL: featured, imageURLs: [back, featured])
+    @Test func listsTheFeaturedImageFirstWithoutDuplicateURLs() throws {
+        let featured = ImageReference(url: try #require(URL(string: "https://cdn.test/featured.jpg")), altText: "Front")
+        let back = ImageReference(url: try #require(URL(string: "https://cdn.test/back.jpg")), altText: "Back")
+        let featuredWithoutAltText = ImageReference(url: featured.url)
+        let product = Product(id: 1, title: "Socks", isInStock: true, featuredImage: featured, images: [back, featuredWithoutAltText])
         
         let viewModel = ProductDetailViewModel(product: product)
         
-        #expect(viewModel.imageURLs == [featured, back])
+        #expect(viewModel.images == [featured, back])
     }
     
     @Test func showsAPlaceholderSlotWithoutImages() {
         let viewModel = ProductDetailViewModel(product: Product(id: 1, title: "Socks", isInStock: true))
         
-        #expect(viewModel.imageURLs == [nil])
+        #expect(viewModel.images == [nil])
     }
     
     @Test func describesSizesWithStock() {

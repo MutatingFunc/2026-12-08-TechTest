@@ -1,4 +1,5 @@
 import ProductsServiceInterface
+import ProductsServiceFixtures
 import ProductsServiceMocks
 import Testing
 

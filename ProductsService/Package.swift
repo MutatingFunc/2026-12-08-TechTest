@@ -24,6 +24,10 @@ let package = Package(
             name: "ProductsServiceMocks",
             targets: ["ProductsServiceMocks"]
         ),
+        .library(
+            name: "ProductsServiceFixtures",
+            targets: ["ProductsServiceFixtures"]
+        ),
     ],
     dependencies: [
         .package(path: "../ProductsRepository"),
@@ -51,8 +55,16 @@ let package = Package(
         .target(
             name: "ProductsServiceMocks",
             dependencies: [
+                "ProductsServiceInterface",
+            ],
+            swiftSettings: swiftSettings,
+        ),
+        .target(
+            name: "ProductsServiceFixtures",
+            dependencies: [
                 "ProductsService",
                 "ProductsServiceInterface",
+                "ProductsServiceMocks",
                 .product(name: "ProductsRepository", package: "ProductsRepository"),
                 .product(name: "ProductsRepositoryMocks", package: "ProductsRepository"),
                 .product(name: "SharedMocks", package: "Shared"),
@@ -65,6 +77,7 @@ let package = Package(
                 "ProductsService",
                 "ProductsServiceInterface",
                 "ProductsServiceMocks",
+                "ProductsServiceFixtures",
                 .product(name: "ProductsRepositoryInterface", package: "ProductsRepository"),
                 .product(name: "Shared", package: "Shared"),
             ],

@@ -1,4 +1,5 @@
 @testable import ProductsService
+import ProductsServiceFixtures
 import ProductsServiceMocks
 import SwiftUI
 import Testing

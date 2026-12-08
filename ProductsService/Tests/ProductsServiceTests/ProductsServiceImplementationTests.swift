@@ -16,7 +16,7 @@ private struct StubProductsRepository: ProductsRepository {
 
 struct ProductsServiceImplementationTests {
     @Test func mapsRepositoryResponsesToProducts() async throws {
-        let featuredImageURL = try #require(URL(string: "https://cdn.test/featured.jpg"))
+        let featuredImage = ImageReference(url: try #require(URL(string: "https://cdn.test/featured.jpg")), altText: "Model running")
         let response = ProductResponse(
             id: 1,
             title: "Speed Leggings",
@@ -28,9 +28,9 @@ struct ProductsServiceImplementationTests {
             isInStock: true,
             labels: [.goingFast],
             gender: ["f"],
-            featuredImageURL: featuredImageURL,
+            featuredImage: featuredImage,
             featuredImageCreatedAt: Date(timeIntervalSince1970: 1_649_254_794),
-            imageURLs: [featuredImageURL],
+            images: [featuredImage, ImageReference(url: try #require(URL(string: "https://cdn.test/back.jpg")))],
             sizes: [ProductSize(name: "xs", isInStock: true)]
         )
         let service = ProductsServiceImplementation(repository: StubProductsRepository(result: .success([response])))
@@ -52,9 +52,9 @@ struct ProductsServiceImplementationTests {
             isInStock: true,
             labels: [.goingFast],
             gender: ["f"],
-            featuredImageURL: featuredImageURL,
+            featuredImage: featuredImage,
             featuredImageCreatedAt: Date(timeIntervalSince1970: 1_649_254_794),
-            imageURLs: [featuredImageURL],
+            images: [featuredImage, ImageReference(url: try #require(URL(string: "https://cdn.test/back.jpg")))],
             sizes: [ProductSize(name: "xs", isInStock: true)]
         )
         #expect(products == [expected])

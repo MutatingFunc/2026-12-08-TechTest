@@ -15,9 +15,9 @@ public struct Product: Identifiable, Hashable, Sendable {
     public var isInStock: Bool
     public var labels: [ProductLabel]
     public var gender: [String]
-    public var featuredImageURL: URL?
+    public var featuredImage: ImageReference?
     public var featuredImageCreatedAt: Date?
-    public var imageURLs: [URL]
+    public var images: [ImageReference]
     public var sizes: [ProductSize]
     
     public init(
@@ -33,9 +33,9 @@ public struct Product: Identifiable, Hashable, Sendable {
         isInStock: Bool,
         labels: [ProductLabel] = [],
         gender: [String] = [],
-        featuredImageURL: URL? = nil,
+        featuredImage: ImageReference? = nil,
         featuredImageCreatedAt: Date? = nil,
-        imageURLs: [URL] = [],
+        images: [ImageReference] = [],
         sizes: [ProductSize] = []
     ) {
         self.id = id
@@ -50,9 +50,9 @@ public struct Product: Identifiable, Hashable, Sendable {
         self.isInStock = isInStock
         self.labels = labels
         self.gender = gender
-        self.featuredImageURL = featuredImageURL
+        self.featuredImage = featuredImage
         self.featuredImageCreatedAt = featuredImageCreatedAt
-        self.imageURLs = imageURLs
+        self.images = images
         self.sizes = sizes
     }
 }

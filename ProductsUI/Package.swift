@@ -1,5 +1,4 @@
 // swift-tools-version: 6.4
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
@@ -11,7 +10,6 @@ let package = Package(
     name: "ProductsUI",
     platforms: [.iOS(.v26)],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "ProductsUI",
             targets: ["ProductsUI"]
@@ -19,17 +17,18 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../ProductsService"),
+        .package(path: "../ProductsUIComponents"),
         .package(path: "../Shared"),
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "ProductsUI",
             dependencies: [
                 .product(name: "ProductsServiceInterface", package: "ProductsService"),
                 .product(name: "ProductsServiceMocks", package: "ProductsService"),
+                .product(name: "ProductsUIComponents", package: "ProductsUIComponents"),
                 .product(name: "Shared", package: "Shared"),
+                .product(name: "SharedUI", package: "Shared"),
             ],
             swiftSettings: swiftSettings,
         ),
@@ -39,8 +38,8 @@ let package = Package(
                 "ProductsUI",
                 .product(name: "ProductsServiceInterface", package: "ProductsService"),
                 .product(name: "ProductsServiceMocks", package: "ProductsService"),
+                .product(name: "ProductsUIComponents", package: "ProductsUIComponents"),
                 .product(name: "Shared", package: "Shared"),
-                .product(name: "SharedMocks", package: "Shared"),
             ],
             swiftSettings: swiftSettings,
         ),

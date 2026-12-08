@@ -34,9 +34,9 @@ extension Product {
             isInStock: response.isInStock,
             labels: response.labels,
             gender: response.gender,
-            featuredImageURL: response.featuredImageURL,
+            featuredImage: response.featuredImage,
             featuredImageCreatedAt: response.featuredImageCreatedAt,
-            imageURLs: response.imageURLs,
+            images: response.images,
             sizes: response.sizes
         )
     }

@@ -2,6 +2,7 @@ import Foundation
 import ProductsServiceInterface
 import ProductsServiceMocks
 @testable import ProductsUI
+import ProductsUIComponents
 import Synchronization
 import Testing
 
